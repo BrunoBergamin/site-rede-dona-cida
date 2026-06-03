@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR" x-data="{ menuOpen: false }" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ===== SEO ===== -->
+    <title>Rede Dona Cida | Postos Ipiranga em Boituva, Iperó e Cerquilho</title>
+    <meta name="description"
+        content="Rede Dona Cida — desde 1986. 4 postos Ipiranga em Boituva, Iperó e Cerquilho. Combustíveis Ipimax, troca de óleo em até 10x sem juros, lava-rápido e conveniência. Baixe o app de fidelidade.">
+    <meta name="keywords"
+        content="posto Boituva, posto Iperó, posto Cerquilho, posto Ipiranga, Rede Dona Cida, combustível, Ipimax, troca de óleo, lava rápido">
+    <meta name="author" content="Rede Dona Cida">
+    <link rel="canonical" href="https://rededonacida.com.br/">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#003B7A">
+
+    <!-- ===== Open Graph / Social ===== -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Rede Dona Cida">
+    <meta property="og:title" content="Rede Dona Cida | Postos Ipiranga em Boituva, Iperó e Cerquilho">
+    <meta property="og:description"
+        content="Desde 1986 levando combustível de qualidade Ipiranga, troca de óleo, lava-rápido e conveniência para você. Baixe o app de fidelidade.">
+    <meta property="og:url" content="https://rededonacida.com.br/">
+    <meta property="og:image" content="https://rededonacida.com.br/assets/img/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- ===== Favicons ===== -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+
+    <!-- ===== Fonts ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- ===== Tailwind (CDN — em produção, compilar; ver PROJETO-MELHORIAS.md) ===== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ipiblue: '#003B7A',
+                        ipiblueDark: '#002850',
+                        ipiyellow: '#FFCB05',
+                        ipiyellowDark: '#E0AF00',
+                        ink: '#0E1726',
+                    },
+                    fontFamily: { sans: ['Poppins', 'system-ui', 'sans-serif'] },
+                },
+            },
+        };
+    </script>
+
+    <!-- ===== AOS (animações on-scroll) ===== -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- ===== Schema.org — 4 unidades (SEO local crítico p/ posto) ===== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://rededonacida.com.br/#organization",
+          "name": "Rede Dona Cida",
+          "url": "https://rededonacida.com.br/",
+          "foundingDate": "1986",
+          "logo": "https://rededonacida.com.br/assets/img/logo.png",
+          "sameAs": [
+            "https://www.facebook.com/redeautopostodonacida",
+            "https://www.instagram.com/rededonacida/"
+          ]
+        },
+        {
+          "@type": "GasStation",
+          "name": "Auto Posto Vovó Cida (Rede Dona Cida) — Boituva Esplanada",
+          "image": "https://rededonacida.com.br/assets/img/unidade-boituva-1.jpg",
+          "parentOrganization": { "@id": "https://rededonacida.com.br/#organization" },
+          "telephone": "+5515991352868",
+          "email": "postodonacida@uol.com.br",
+          "priceRange": "$$",
+          "brand": "Ipiranga",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Av. Brasil, 749 - Jd. Esplanada",
+            "addressLocality": "Boituva",
+            "addressRegion": "SP",
+            "postalCode": "18557-646",
+            "addressCountry": "BR"
+          },
+          "hasMap": "https://maps.app.goo.gl/UN3Z4WaYfZRyHXxs6"
+        },
+        {
+          "@type": "GasStation",
+          "name": "Auto Posto Projeto Ecoeficiente (Rede Dona Cida) — Boituva Centro",
+          "image": "https://rededonacida.com.br/assets/img/unidade-boituva-2.jpg",
+          "parentOrganization": { "@id": "https://rededonacida.com.br/#organization" },
+          "telephone": "+5515991352868",
+          "email": "postodonacida@uol.com.br",
+          "priceRange": "$$",
+          "brand": "Ipiranga",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Av. Zélia de Lima Rosa, 1560 - Centro",
+            "addressLocality": "Boituva",
+            "addressRegion": "SP",
+            "postalCode": "18552-120",
+            "addressCountry": "BR"
+          },
+          "hasMap": "https://maps.app.goo.gl/gtKHnhM9vtXiTABs7"
+        },
+        {
+          "@type": "GasStation",
+          "name": "Auto Posto Dona Cida — Iperó",
+          "image": "https://rededonacida.com.br/assets/img/unidade-ipero.jpg",
+          "parentOrganization": { "@id": "https://rededonacida.com.br/#organization" },
+          "telephone": "+5515991352868",
+          "email": "postodonacida@uol.com.br",
+          "priceRange": "$$",
+          "brand": "Ipiranga",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Av. Ver. Dr. José Marques Penteado, 620 - Centro",
+            "addressLocality": "Iperó",
+            "addressRegion": "SP",
+            "postalCode": "18560-070",
+            "addressCountry": "BR"
+          },
+          "hasMap": "https://maps.app.goo.gl/bXaQuur4REGtrfFeA"
+        },
+        {
+          "@type": "GasStation",
+          "name": "Auto Posto Dona Cida — Cerquilho",
+          "image": "https://rededonacida.com.br/assets/img/unidade-cerquilho.jpg",
+          "parentOrganization": { "@id": "https://rededonacida.com.br/#organization" },
+          "telephone": "+5515991352868",
+          "email": "postodonacida@uol.com.br",
+          "priceRange": "$$",
+          "brand": "Ipiranga",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Av. Dr. Vinicio Gagliardi, 505 - Centro",
+            "addressLocality": "Cerquilho",
+            "addressRegion": "SP",
+            "postalCode": "18520-246",
+            "addressCountry": "BR"
+          },
+          "hasMap": "https://maps.app.goo.gl/GiFZJXETxiPWEwWA"
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        html { scroll-padding-top: 5rem; }
+        .hero-grad { background: linear-gradient(135deg, #002850 0%, #003B7A 55%, #00509e 100%); }
+        .card-hover { transition: transform .3s ease, box-shadow .3s ease; }
+        .card-hover:hover { transform: translateY(-6px); box-shadow: 0 18px 40px -12px rgba(0,59,122,.35); }
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+
+<body class="font-sans text-ink bg-white antialiased overflow-x-hidden">
+
+    <!-- ================= SKIP LINK (acessibilidade) ================= -->
+    <a href="#conteudo"
+        class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:bg-ipiyellow focus:text-ipiblue focus:px-4 focus:py-2 focus:rounded">
+        Pular para o conteúdo
+    </a>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur shadow-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegação principal">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <a href="#inicio" class="flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-ipiblue text-ipiyellow font-extrabold">DC</span>
+                    <span class="font-extrabold text-xl md:text-2xl text-ipiblue leading-none">
+                        Rede <span class="text-ipiyellowDark">Dona Cida</span>
+                    </span>
+                </a>
+
+                <div class="hidden lg:flex items-center gap-7">
+                    <a href="#sobre" class="text-ink/80 hover:text-ipiblue font-medium transition">Sobre</a>
+                    <a href="#servicos" class="text-ink/80 hover:text-ipiblue font-medium transition">Serviços</a>
+                    <a href="#unidades" class="text-ink/80 hover:text-ipiblue font-medium transition">Unidades</a>
+                    <a href="#app" class="text-ink/80 hover:text-ipiblue font-medium transition">App</a>
+                    <a href="#promocoes" class="text-ink/80 hover:text-ipiblue font-medium transition">Promoções</a>
+                    <a href="#anuncie" class="text-ink/80 hover:text-ipiblue font-medium transition">Anuncie</a>
+                    <a href="#app"
+                        class="px-5 py-2 rounded-full bg-ipiyellow text-ipiblue font-semibold hover:bg-ipiyellowDark transition">
+                        Baixar app
+                    </a>
+                </div>
+
+                <button @click="menuOpen = !menuOpen"
+                    class="lg:hidden w-10 h-10 flex items-center justify-center text-ipiblue"
+                    :aria-expanded="menuOpen" aria-controls="mobile-menu" aria-label="Abrir menu">
+                    <svg x-show="!menuOpen" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg x-show="menuOpen" x-cloak class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18 18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Menu mobile -->
+        <div id="mobile-menu" x-show="menuOpen" x-cloak @click.away="menuOpen=false"
+            x-transition class="lg:hidden bg-white border-t border-gray-100 px-4 pb-4">
+            <div class="flex flex-col py-2">
+                <a @click="menuOpen=false" href="#sobre" class="py-3 border-b border-gray-100 font-medium">Sobre</a>
+                <a @click="menuOpen=false" href="#servicos" class="py-3 border-b border-gray-100 font-medium">Serviços</a>
+                <a @click="menuOpen=false" href="#unidades" class="py-3 border-b border-gray-100 font-medium">Unidades</a>
+                <a @click="menuOpen=false" href="#app" class="py-3 border-b border-gray-100 font-medium">App</a>
+                <a @click="menuOpen=false" href="#promocoes" class="py-3 border-b border-gray-100 font-medium">Promoções</a>
+                <a @click="menuOpen=false" href="#anuncie" class="py-3 border-b border-gray-100 font-medium">Anuncie</a>
+                <a @click="menuOpen=false" href="#app" class="mt-3 text-center px-5 py-3 rounded-full bg-ipiyellow text-ipiblue font-semibold">Baixar app</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+
+        <!-- ================= HERO ================= -->
+        <section id="inicio" class="hero-grad text-white pt-28 md:pt-36 pb-20 md:pb-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-center">
+                <div data-aos="fade-right">
+                    <span class="inline-block bg-ipiyellow text-ipiblue text-sm font-semibold px-3 py-1 rounded-full mb-4">
+                        Desde 1986 • Combustíveis Ipiranga
+                    </span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-5">
+                        Qualidade que move <span class="text-ipiyellow">a sua região</span>
+                    </h1>
+                    <p class="text-lg text-white/90 mb-8 max-w-xl">
+                        4 postos em Boituva, Iperó e Cerquilho com combustível de qualidade,
+                        troca de óleo em até 10x sem juros, lava-rápido e conveniência.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#app" class="px-6 py-3 rounded-full bg-ipiyellow text-ipiblue font-semibold hover:bg-ipiyellowDark transition">
+                            Baixar app de fidelidade
+                        </a>
+                        <a href="#unidades" class="px-6 py-3 rounded-full border-2 border-white/70 text-white font-semibold hover:bg-white hover:text-ipiblue transition">
+                            Ver unidades
+                        </a>
+                    </div>
+                </div>
+                <div data-aos="fade-left" class="grid grid-cols-2 gap-4">
+                    <div class="bg-white/10 backdrop-blur rounded-2xl p-6 text-center">
+                        <p class="text-4xl font-extrabold text-ipiyellow">38+</p>
+                        <p class="text-sm text-white/80 mt-1">anos de história</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-2xl p-6 text-center">
+                        <p class="text-4xl font-extrabold text-ipiyellow">4</p>
+                        <p class="text-sm text-white/80 mt-1">unidades</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-2xl p-6 text-center">
+                        <p class="text-4xl font-extrabold text-ipiyellow">3</p>
+                        <p class="text-sm text-white/80 mt-1">cidades atendidas</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-2xl p-6 text-center">
+                        <p class="text-4xl font-extrabold text-ipiyellow">10x</p>
+                        <p class="text-sm text-white/80 mt-1">sem juros na troca de óleo</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SOBRE ================= -->
+        <section id="sobre" class="py-20 md:py-24 bg-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-ipiblue mb-4">Sobre nós</h2>
+                <p class="text-lg text-ink/70 leading-relaxed">
+                    Inaugurada em 1986, a <strong>Rede Dona Cida</strong> conta com 4 postos de combustíveis
+                    estrategicamente localizados em Boituva, Iperó e Cerquilho. Construímos nossa história
+                    com atendimento honesto, combustíveis de qualidade Ipiranga e o cuidado de oferecer
+                    a melhor experiência — sempre com <strong>transparência, confiança, conforto e segurança</strong>.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= SERVIÇOS ================= -->
+        <section id="servicos" class="py-20 md:py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-ipiblue mb-3">Nossos serviços</h2>
+                    <p class="text-ink/60">Tudo o que seu veículo precisa em um só lugar.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- card -->
+                    <div class="card-hover bg-white rounded-2xl p-7 border border-gray-100" data-aos="fade-up">
+                        <div class="w-12 h-12 rounded-xl bg-ipiblue/10 text-ipiblue flex items-center justify-center mb-4 font-bold">⛽</div>
+                        <h3 class="font-bold text-lg mb-1">Abastecimento Ipiranga</h3>
+                        <p class="text-ink/60 text-sm">Combustíveis originais com a qualidade Ipiranga, incluindo a linha Ipimax.</p>
+                    </div>
+                    <div class="card-hover bg-white rounded-2xl p-7 border border-gray-100" data-aos="fade-up" data-aos-delay="50">
+                        <div class="w-12 h-12 rounded-xl bg-ipiblue/10 text-ipiblue flex items-center justify-center mb-4 font-bold">🛢️</div>
+                        <h3 class="font-bold text-lg mb-1">Troca de óleo</h3>
+                        <p class="text-ink/60 text-sm">Em até 10x sem juros, com produtos de qualidade e equipe especializada.</p>
+                    </div>
+                    <div class="card-hover bg-white rounded-2xl p-7 border border-gray-100" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-12 h-12 rounded-xl bg-ipiblue/10 text-ipiblue flex items-center justify-center mb-4 font-bold">🚿</div>
+                        <h3 class="font-bold text-lg mb-1">Lava-rápido</h3>
+                        <p class="text-ink/60 text-sm">Seu carro limpinho enquanto você resolve o resto do dia.</p>
+                    </div>
+                    <div class="card-hover bg-white rounded-2xl p-7 border border-gray-100" data-aos="fade-up">
+                        <div class="w-12 h-12 rounded-xl bg-ipiblue/10 text-ipiblue flex items-center justify-center mb-4 font-bold">💨</div>
+                        <h3 class="font-bold text-lg mb-1">Aspirador & calibragem self</h3>
+                        <p class="text-ink/60 text-sm">Autoatendimento prático para manter seu veículo em dia.</p>
+                    </div>
+                    <div class="card-hover bg-white rounded-2xl p-7 border border-gray-100" data-aos="fade-up" data-aos-delay="50">
+                        <div class="w-12 h-12 rounded-xl bg-ipiblue/10 text-ipiblue flex items-center justify-center mb-4 font-bold">🏪</div>
+                        <h3 class="font-bold text-lg mb-1">Conveniência</h3>
+                        <p class="text-ink/60 text-sm">Lanches, bebidas e tudo o que você precisa para a estrada.</p>
+                    </div>
+                    <div class="card-hover bg-white rounded-2xl p-7 border border-gray-100" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-12 h-12 rounded-xl bg-ipiblue/10 text-ipiblue flex items-center justify-center mb-4 font-bold">📱</div>
+                        <h3 class="font-bold text-lg mb-1">Programa de fidelidade</h3>
+                        <p class="text-ink/60 text-sm">Acumule benefícios a cada abastecimento pelo nosso app.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= APP ================= -->
+        <section id="app" class="py-20 md:py-24 hero-grad text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-center">
+                <div data-aos="fade-right">
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-4">App de fidelidade Rede Dona Cida</h2>
+                    <ul class="space-y-3 text-white/90 mb-8">
+                        <li class="flex gap-3"><span class="text-ipiyellow font-bold">✓</span> Acumule pontos a cada abastecimento</li>
+                        <li class="flex gap-3"><span class="text-ipiyellow font-bold">✓</span> Promoções e descontos exclusivos</li>
+                        <li class="flex gap-3"><span class="text-ipiyellow font-bold">✓</span> Concorra a prêmios automaticamente</li>
+                        <li class="flex gap-3"><span class="text-ipiyellow font-bold">✓</span> Histórico das suas compras na palma da mão</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://play.google.com/store/apps/details?id=com.artiumsolucoesapp.donacida&hl=pt_BR"
+                            target="_blank" rel="noopener"
+                            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-ipiblue font-semibold hover:bg-ipiyellow transition">
+                            ▶ Google Play
+                        </a>
+                        <a href="https://apps.apple.com/br/app/rede-dona-cida-fidelidade/id6459477795"
+                            target="_blank" rel="noopener"
+                            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-ipiblue font-semibold hover:bg-ipiyellow transition">
+                             App Store
+                        </a>
+                    </div>
+                </div>
+                <div data-aos="fade-left" class="flex justify-center">
+                    <div class="w-56 h-[26rem] rounded-[2.5rem] bg-white/10 backdrop-blur border-4 border-white/20 flex items-center justify-center">
+                        <span class="text-center px-6 text-white/80">Baixe e<br>economize a cada<br><strong class="text-ipiyellow">abastecimento</strong></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PROMOÇÕES ================= -->
+        <section id="promocoes" class="py-20 md:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-ipiblue mb-3">Promoções vigentes</h2>
+                    <p class="text-ink/60">Abasteça, troque o óleo e concorra.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <article class="card-hover rounded-2xl p-8 bg-gradient-to-br from-ipiyellow to-ipiyellowDark text-ipiblue" data-aos="fade-up">
+                        <h3 class="text-2xl font-extrabold mb-2">Concorra a uma viagem com acompanhante 🚢</h3>
+                        <p class="mb-4">A cada abastecimento ou troca de óleo você participa automaticamente. Tudo incluído!</p>
+                        <a href="#unidades" class="inline-block font-semibold underline">Participe na unidade mais próxima →</a>
+                        <p class="text-xs mt-4 text-ipiblue/70">*Consulte o regulamento completo e o período da promoção na unidade ou no app.</p>
+                    </article>
+                    <article class="card-hover rounded-2xl p-8 bg-ipiblue text-white" data-aos="fade-up" data-aos-delay="50">
+                        <h3 class="text-2xl font-extrabold mb-2">Troca de óleo em até 10x sem juros</h3>
+                        <p class="text-white/90 mb-4">Mantenha o motor protegido sem pesar no bolso. Produtos de qualidade e equipe especializada.</p>
+                        <a href="#unidades" class="inline-block font-semibold text-ipiyellow underline">Encontre uma unidade →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= UNIDADES ================= -->
+        <section id="unidades" class="py-20 md:py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-ipiblue mb-3">Nossas unidades</h2>
+                    <p class="text-ink/60">4 postos para abastecer perto de você.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <!-- Unidade 1 -->
+                    <article class="card-hover bg-white rounded-2xl p-7 border border-gray-100" data-aos="fade-up">
+                        <span class="text-xs font-semibold text-ipiyellowDark uppercase tracking-wide">Boituva</span>
+                        <h3 class="font-bold text-lg mb-2">Auto Posto Vovó Cida — Esplanada</h3>
+                        <p class="text-ink/60 text-sm mb-1">Av. Brasil, 749 — Jd. Esplanada</p>
+                        <p class="text-ink/60 text-sm mb-4">Boituva/SP — CEP 18557-646</p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://maps.app.goo.gl/UN3Z4WaYfZRyHXxs6" target="_blank" rel="noopener" class="text-sm font-semibold text-ipiblue underline">Ver no mapa</a>
+                            <a href="https://wa.me/5515991352868" target="_blank" rel="noopener" class="text-sm font-semibold text-ipiblue underline">WhatsApp</a>
+                        </div>
+                    </article>
+                    <!-- Unidade 2 -->
+                    <article class="card-hover bg-white rounded-2xl p-7 border border-gray-100" data-aos="fade-up" data-aos-delay="50">
+                        <span class="text-xs font-semibold text-ipiyellowDark uppercase tracking-wide">Boituva</span>
+                        <h3 class="font-bold text-lg mb-2">Auto Posto Ecoeficiente — Centro</h3>
+                        <p class="text-ink/60 text-sm mb-1">Av. Zélia de Lima Rosa, 1560 — Centro</p>
+                        <p class="text-ink/60 text-sm mb-4">Boituva/SP — CEP 18552-120</p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://maps.app.goo.gl/gtKHnhM9vtXiTABs7" target="_blank" rel="noopener" class="text-sm font-semibold text-ipiblue underline">Ver no mapa</a>
+                            <a href="https://wa.me/5515991352868" target="_blank" rel="noopener" class="text-sm font-semibold text-ipiblue underline">WhatsApp</a>
+                        </div>
+                    </article>
+                    <!-- Unidade 3 -->
+                    <article class="card-hover bg-white rounded-2xl p-7 border border-gray-100" data-aos="fade-up">
+                        <span class="text-xs font-semibold text-ipiyellowDark uppercase tracking-wide">Iperó</span>
+                        <h3 class="font-bold text-lg mb-2">Auto Posto Dona Cida — Iperó</h3>
+                        <p class="text-ink/60 text-sm mb-1">Av. Ver. Dr. José Marques Penteado, 620 — Centro</p>
+                        <p class="text-ink/60 text-sm mb-4">Iperó/SP — CEP 18560-070</p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://maps.app.goo.gl/bXaQuur4REGtrfFeA" target="_blank" rel="noopener" class="text-sm font-semibold text-ipiblue underline">Ver no mapa</a>
+                            <a href="https://wa.me/5515991352868" target="_blank" rel="noopener" class="text-sm font-semibold text-ipiblue underline">WhatsApp</a>
+                        </div>
+                    </article>
+                    <!-- Unidade 4 -->
+                    <article class="card-hover bg-white rounded-2xl p-7 border border-gray-100" data-aos="fade-up" data-aos-delay="50">
+                        <span class="text-xs font-semibold text-ipiyellowDark uppercase tracking-wide">Cerquilho</span>
+                        <h3 class="font-bold text-lg mb-2">Auto Posto Dona Cida — Cerquilho</h3>
+                        <p class="text-ink/60 text-sm mb-1">Av. Dr. Vinicio Gagliardi, 505 — Centro</p>
+                        <p class="text-ink/60 text-sm mb-4">Cerquilho/SP — CEP 18520-246</p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://maps.app.goo.gl/GiFZJXETxiPWEwWA" target="_blank" rel="noopener" class="text-sm font-semibold text-ipiblue underline">Ver no mapa</a>
+                            <a href="https://wa.me/5515991352868" target="_blank" rel="noopener" class="text-sm font-semibold text-ipiblue underline">WhatsApp</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ANUNCIE (Painel LED + formulário de lead) ================= -->
+        <section id="anuncie" class="py-20 md:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-start">
+                <div data-aos="fade-right">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-ipiblue mb-4">Anuncie no nosso painel LED</h2>
+                    <p class="text-ink/70 mb-6">
+                        Painéis de LED de alta tecnologia exibindo vídeos e imagens da sua marca
+                        <strong>a partir de 300 vezes por dia</strong>, das 5h às 23h59, em pontos de grande movimento.
+                    </p>
+                    <ul class="space-y-3 text-ink/70">
+                        <li class="flex gap-3"><span class="text-ipiyellowDark font-bold">✓</span> Alta visibilidade em vias movimentadas</li>
+                        <li class="flex gap-3"><span class="text-ipiyellowDark font-bold">✓</span> Vídeos e imagens em rotação ao longo do dia</li>
+                        <li class="flex gap-3"><span class="text-ipiyellowDark font-bold">✓</span> Ideal para comércios e serviços da região</li>
+                    </ul>
+                </div>
+
+                <!-- Formulário de lead (envia via WhatsApp — sem backend) -->
+                <form data-aos="fade-left" class="bg-gray-50 rounded-2xl p-7 border border-gray-100"
+                    x-data="leadForm()" @submit.prevent="enviar">
+                    <h3 class="font-bold text-lg mb-4 text-ipiblue">Quero anunciar</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="nome" class="block text-sm font-medium mb-1">Nome</label>
+                            <input id="nome" type="text" x-model="nome" required
+                                class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-ipiblue focus:border-ipiblue outline-none">
+                        </div>
+                        <div>
+                            <label for="empresa" class="block text-sm font-medium mb-1">Empresa</label>
+                            <input id="empresa" type="text" x-model="empresa"
+                                class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-ipiblue focus:border-ipiblue outline-none">
+                        </div>
+                        <div>
+                            <label for="mensagem" class="block text-sm font-medium mb-1">Mensagem</label>
+                            <textarea id="mensagem" rows="3" x-model="mensagem"
+                                class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-ipiblue focus:border-ipiblue outline-none"></textarea>
+                        </div>
+                        <label class="flex items-start gap-2 text-xs text-ink/60">
+                            <input type="checkbox" x-model="consent" required class="mt-1">
+                            Autorizo o contato e o tratamento dos meus dados conforme a Política de Privacidade (LGPD).
+                        </label>
+                        <button type="submit"
+                            class="w-full px-6 py-3 rounded-full bg-ipiyellow text-ipiblue font-semibold hover:bg-ipiyellowDark transition disabled:opacity-50"
+                            :disabled="!consent">
+                            Enviar pelo WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-ink text-white pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10">
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-ipiblue text-ipiyellow font-extrabold">DC</span>
+                    <span class="font-extrabold text-xl">Rede Dona Cida</span>
+                </div>
+                <p class="text-white/60 text-sm">Desde 1986 levando combustível de qualidade Ipiranga e bom atendimento para Boituva, Iperó e Cerquilho.</p>
+            </div>
+            <div>
+                <h3 class="font-bold mb-4">Contato</h3>
+                <ul class="space-y-2 text-white/70 text-sm">
+                    <li>WhatsApp: <a href="https://wa.me/5515991352868" class="underline hover:text-ipiyellow">(15) 99135-2868</a></li>
+                    <li>E-mail: <a href="mailto:postodonacida@uol.com.br" class="underline hover:text-ipiyellow">postodonacida@uol.com.br</a></li>
+                </ul>
+                <div class="flex gap-4 mt-4">
+                    <a href="https://www.facebook.com/redeautopostodonacida" target="_blank" rel="noopener" class="hover:text-ipiyellow">Facebook</a>
+                    <a href="https://www.instagram.com/rededonacida/" target="_blank" rel="noopener" class="hover:text-ipiyellow">Instagram</a>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-bold mb-4">Links</h3>
+                <ul class="space-y-2 text-white/70 text-sm">
+                    <li><a href="#sobre" class="hover:text-ipiyellow">Sobre</a></li>
+                    <li><a href="#unidades" class="hover:text-ipiyellow">Unidades</a></li>
+                    <li><a href="#app" class="hover:text-ipiyellow">App de fidelidade</a></li>
+                    <li><a href="privacidade.html" class="hover:text-ipiyellow">Política de Privacidade</a></li>
+                    <li><a href="termos.html" class="hover:text-ipiyellow">Termos de Uso</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-white/10 text-center text-white/50 text-sm">
+            © <span id="ano"></span> Rede Dona Cida. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Botão flutuante WhatsApp -->
+    <a href="https://wa.me/5515991352868" target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp"
+        class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-green-500 text-white flex items-center justify-center shadow-lg hover:bg-green-600 transition text-2xl">
+        💬
+    </a>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.AOS) AOS.init({ duration: 700, once: true, offset: 60 });
+            document.getElementById('ano').textContent = new Date().getFullYear();
+        });
+
+        function leadForm() {
+            return {
+                nome: '', empresa: '', mensagem: '', consent: false,
+                enviar() {
+                    const texto = `Olá! Tenho interesse em anunciar no painel LED.%0A` +
+                        `Nome: ${encodeURIComponent(this.nome)}%0A` +
+                        `Empresa: ${encodeURIComponent(this.empresa)}%0A` +
+                        `Mensagem: ${encodeURIComponent(this.mensagem)}`;
+                    window.open(`https://wa.me/5515991352868?text=${texto}`, '_blank');
+                }
+            };
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Relatório de análise e melhorias do site — Rede Dona Cida.">
+    <meta name="robots" content="noindex">
+    <title>Relatório de Melhorias | Rede Dona Cida</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                colors: { ipiblue: '#003B7A', ipiblueDark: '#002850', ipiyellow: '#FFCB05', ipiyellowDark: '#E0AF00', ink: '#0E1726' },
+                fontFamily: { sans: ['Poppins', 'system-ui', 'sans-serif'] },
+            } },
+        };
+    </script>
+    <style>
+        .hero-grad { background: linear-gradient(135deg, #002850 0%, #003B7A 55%, #00509e 100%); }
+        @media print { .no-print { display: none !important; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-ink font-sans antialiased">
+
+    <!-- Barra de ações (não imprime) -->
+    <div class="no-print fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <span class="font-extrabold text-ipiblue">Rede <span class="text-ipiyellowDark">Dona Cida</span> · Relatório</span>
+            <div class="flex gap-3">
+                <a href="index.html" class="text-sm px-4 py-2 rounded-full border border-ipiblue text-ipiblue hover:bg-ipiblue hover:text-white transition">Ver site novo</a>
+                <button onclick="window.print()" class="text-sm px-4 py-2 rounded-full bg-ipiyellow text-ipiblue font-semibold hover:bg-ipiyellowDark transition">Imprimir / PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CAPA -->
+    <header class="hero-grad text-white pt-28 pb-16">
+        <div class="max-w-5xl mx-auto px-6">
+            <span class="inline-block bg-ipiyellow text-ipiblue text-sm font-semibold px-3 py-1 rounded-full mb-4">Relatório de Análise & Melhorias</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">Modernização do site<br>da Rede Dona Cida</h1>
+            <p class="text-white/80 max-w-2xl">Diagnóstico do site atual, problemas encontrados e a nova versão proposta — pensada para vender mais, ser encontrada no Google e funcionar bem no celular.</p>
+            <p class="text-white/50 text-sm mt-6">Documento preparado em 03/06/2026 · rededonacida.com.br</p>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-14 space-y-16">
+
+        <!-- RESUMO -->
+        <section>
+            <h2 class="text-2xl font-extrabold text-ipiblue mb-6">Resumo executivo</h2>
+            <p class="text-ink/70 leading-relaxed mb-6">O site atual cumpre o básico de apresentar a rede, mas perde oportunidades importantes de aparecer no Google (SEO local), de converter visitantes em clientes e de captar anunciantes para o painel LED. Reconstruímos o site com foco nestes três objetivos, corrigindo os pontos críticos identificados na análise.</p>
+            <div class="grid sm:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 text-center">
+                    <p class="text-4xl font-extrabold text-ipiblue">3</p>
+                    <p class="text-sm text-ink/60 mt-1">problemas críticos corrigidos</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 text-center">
+                    <p class="text-4xl font-extrabold text-ipiblue">4</p>
+                    <p class="text-sm text-ink/60 mt-1">unidades com SEO local (Google Maps)</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 text-center">
+                    <p class="text-4xl font-extrabold text-ipiblue">+1</p>
+                    <p class="text-sm text-ink/60 mt-1">canal de captação (formulário do painel LED)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- O QUE ENCONTRAMOS -->
+        <section>
+            <h2 class="text-2xl font-extrabold text-ipiblue mb-2">O que encontramos no site atual</h2>
+            <p class="text-ink/60 mb-6 text-sm">Explicado em linguagem simples — e por que cada ponto importa para o negócio.</p>
+            <div class="space-y-4">
+                <div class="bg-white rounded-xl p-5 border-l-4 border-red-500 shadow-sm">
+                    <div class="flex items-center gap-2 mb-1"><span class="text-xs font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded">CRÍTICO</span><h3 class="font-bold">Não aparece bem no Google Maps</h3></div>
+                    <p class="text-sm text-ink/70">O site não tem os "dados estruturados" que dizem ao Google que cada unidade é um posto de combustível, com endereço e horário. Resultado: concorrentes locais aparecem na frente quando alguém pesquisa "posto perto de mim".</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 border-l-4 border-red-500 shadow-sm">
+                    <div class="flex items-center gap-2 mb-1"><span class="text-xs font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded">CRÍTICO</span><h3 class="font-bold">Título e descrição vazios no Google</h3></div>
+                    <p class="text-sm text-ink/70">Faltam o título e a descrição que aparecem nos resultados de busca. Sem isso, o link fica pouco atrativo e recebe menos cliques.</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 border-l-4 border-red-500 shadow-sm">
+                    <div class="flex items-center gap-2 mb-1"><span class="text-xs font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded">CRÍTICO</span><h3 class="font-bold">Imagens sem descrição (acessibilidade)</h3></div>
+                    <p class="text-sm text-ink/70">Promoções importantes estão dentro de imagens sem texto alternativo. O Google não lê o conteúdo e pessoas com leitor de tela não conseguem acessar.</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 border-l-4 border-amber-400 shadow-sm">
+                    <div class="flex items-center gap-2 mb-1"><span class="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">ATENÇÃO</span><h3 class="font-bold">Nenhum formulário de contato</h3></div>
+                    <p class="text-sm text-ink/70">Quem quer anunciar no painel LED não tem onde deixar os dados — depende de procurar o WhatsApp. Isso faz perder leads.</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 border-l-4 border-amber-400 shadow-sm">
+                    <div class="flex items-center gap-2 mb-1"><span class="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">ATENÇÃO</span><h3 class="font-bold">Informações de contato inconsistentes</h3></div>
+                    <p class="text-sm text-ink/70">E-mail aparece truncado e há um telefone único para 4 unidades. Padronizar essas informações ajuda o ranqueamento no Google.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANTES x DEPOIS -->
+        <section>
+            <h2 class="text-2xl font-extrabold text-ipiblue mb-6">Antes &times; Depois</h2>
+            <div class="overflow-x-auto bg-white rounded-2xl border border-gray-100 shadow-sm">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-ipiblue text-white text-left">
+                            <th class="py-3 px-4 font-semibold">Item</th>
+                            <th class="py-3 px-4 font-semibold">Site atual</th>
+                            <th class="py-3 px-4 font-semibold">Nova versão</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr><td class="py-3 px-4 font-medium">Aparecer no Google Maps</td><td class="py-3 px-4 text-red-600">✕ Sem dados das unidades</td><td class="py-3 px-4 text-green-600">✓ 4 unidades estruturadas</td></tr>
+                        <tr><td class="py-3 px-4 font-medium">Título/descrição no Google</td><td class="py-3 px-4 text-red-600">✕ Ausentes</td><td class="py-3 px-4 text-green-600">✓ Otimizados por cidade</td></tr>
+                        <tr><td class="py-3 px-4 font-medium">Acessibilidade</td><td class="py-3 px-4 text-red-600">✕ Imagens sem descrição</td><td class="py-3 px-4 text-green-600">✓ Texto real + padrões WCAG</td></tr>
+                        <tr><td class="py-3 px-4 font-medium">Captar anunciante (painel LED)</td><td class="py-3 px-4 text-red-600">✕ Só WhatsApp manual</td><td class="py-3 px-4 text-green-600">✓ Formulário → WhatsApp</td></tr>
+                        <tr><td class="py-3 px-4 font-medium">Celular</td><td class="py-3 px-4 text-amber-600">~ A confirmar</td><td class="py-3 px-4 text-green-600">✓ Mobile-first + botão WhatsApp</td></tr>
+                        <tr><td class="py-3 px-4 font-medium">App de fidelidade</td><td class="py-3 px-4 text-amber-600">~ Só os links</td><td class="py-3 px-4 text-green-600">✓ Seção com benefícios</td></tr>
+                        <tr><td class="py-3 px-4 font-medium">Páginas legais (LGPD)</td><td class="py-3 px-4 text-amber-600">~ A verificar</td><td class="py-3 px-4 text-green-600">✓ Privacidade, Termos, Exclusão</td></tr>
+                        <tr><td class="py-3 px-4 font-medium">Segurança (cabeçalhos)</td><td class="py-3 px-4 text-amber-600">~ A verificar</td><td class="py-3 px-4 text-green-600">✓ CSP, HSTS e mais</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- O QUE FIZEMOS -->
+        <section>
+            <h2 class="text-2xl font-extrabold text-ipiblue mb-6">O que já entregamos na nova versão</h2>
+            <div class="grid sm:grid-cols-2 gap-4">
+                <div class="bg-white rounded-xl p-5 border border-gray-100"><h3 class="font-bold mb-1">🔍 SEO local completo</h3><p class="text-sm text-ink/70">As 4 unidades marcadas como postos de combustível, com endereço, CEP e link do mapa — prontas para o Google.</p></div>
+                <div class="bg-white rounded-xl p-5 border border-gray-100"><h3 class="font-bold mb-1">📱 Design moderno e responsivo</h3><p class="text-sm text-ink/70">Cores Ipiranga, menu no celular e botão flutuante de WhatsApp em todas as telas.</p></div>
+                <div class="bg-white rounded-xl p-5 border border-gray-100"><h3 class="font-bold mb-1">📨 Formulário de anunciantes</h3><p class="text-sm text-ink/70">Seção "Anuncie no painel LED" com formulário que envia o lead direto pelo WhatsApp.</p></div>
+                <div class="bg-white rounded-xl p-5 border border-gray-100"><h3 class="font-bold mb-1">⭐ Seção do app de fidelidade</h3><p class="text-sm text-ink/70">Benefícios claros e botões oficiais Google Play e App Store.</p></div>
+                <div class="bg-white rounded-xl p-5 border border-gray-100"><h3 class="font-bold mb-1">⚖️ Conformidade LGPD</h3><p class="text-sm text-ink/70">Políticas de Privacidade, Termos e formulário de exclusão de dados — exigidos pelas lojas de app.</p></div>
+                <div class="bg-white rounded-xl p-5 border border-gray-100"><h3 class="font-bold mb-1">🔒 Segurança e performance</h3><p class="text-sm text-ink/70">Cabeçalhos de segurança e estrutura leve, pronta para hospedagem rápida na Vercel.</p></div>
+            </div>
+        </section>
+
+        <!-- ROADMAP -->
+        <section>
+            <h2 class="text-2xl font-extrabold text-ipiblue mb-6">Próximos passos</h2>
+            <ol class="space-y-4">
+                <li class="bg-white rounded-xl p-5 border border-gray-100 flex gap-4"><span class="flex-none w-8 h-8 rounded-full bg-ipiyellow text-ipiblue font-bold flex items-center justify-center">1</span><div><h3 class="font-bold">Confirmar dados oficiais</h3><p class="text-sm text-ink/70">Razão social, CNPJ, e-mail correto e telefones de cada unidade.</p></div></li>
+                <li class="bg-white rounded-xl p-5 border border-gray-100 flex gap-4"><span class="flex-none w-8 h-8 rounded-full bg-ipiyellow text-ipiblue font-bold flex items-center justify-center">2</span><div><h3 class="font-bold">Adicionar imagens reais</h3><p class="text-sm text-ink/70">Logo, fotos das unidades e imagem de compartilhamento, já otimizadas.</p></div></li>
+                <li class="bg-white rounded-xl p-5 border border-gray-100 flex gap-4"><span class="flex-none w-8 h-8 rounded-full bg-ipiyellow text-ipiblue font-bold flex items-center justify-center">3</span><div><h3 class="font-bold">Publicar e conectar ao Google</h3><p class="text-sm text-ink/70">Deploy na Vercel, envio do sitemap ao Google Search Console e vínculo com o Google Meu Negócio.</p></div></li>
+                <li class="bg-white rounded-xl p-5 border border-gray-100 flex gap-4"><span class="flex-none w-8 h-8 rounded-full bg-ipiyellow text-ipiblue font-bold flex items-center justify-center">4</span><div><h3 class="font-bold">Medir resultados</h3><p class="text-sm text-ink/70">Acompanhar buscas, downloads do app e leads do painel LED para evoluir continuamente.</p></div></li>
+            </ol>
+        </section>
+
+        <div class="text-center pt-4">
+            <a href="index.html" class="inline-block px-8 py-4 rounded-full bg-ipiblue text-white font-semibold hover:bg-ipiblueDark transition no-print">Abrir a nova versão do site →</a>
+        </div>
+
+    </main>
+
+    <footer class="bg-ink text-white/60 py-8 text-center text-sm">
+        <p>Relatório preparado para a Rede Dona Cida · 03/06/2026</p>
+    </footer>
+</body>
+</html>

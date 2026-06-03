@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solicitação de exclusão de dados — Rede Dona Cida (LGPD).">
+    <meta name="robots" content="index, follow">
+    <title>Exclusão de Dados | Rede Dona Cida</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                colors: { ipiblue: '#003B7A', ipiyellow: '#FFCB05', ipiyellowDark: '#E0AF00', ink: '#0E1726' },
+                fontFamily: { sans: ['Poppins', 'system-ui', 'sans-serif'] },
+            } },
+        };
+    </script>
+</head>
+
+<body class="bg-white text-ink font-sans antialiased">
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="/" class="font-extrabold text-xl text-ipiblue">Rede <span class="text-ipiyellowDark">Dona Cida</span></a>
+            <a href="/" class="text-sm text-ink/60 hover:text-ipiblue transition">← Voltar ao site</a>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-6 pt-28 pb-20">
+        <h1 class="text-4xl font-extrabold text-ipiblue mb-2">Exclusão de Dados</h1>
+        <p class="text-ink/40 text-sm mb-10">Solicite a exclusão dos seus dados pessoais conforme a LGPD (Art. 18).</p>
+
+        <div class="space-y-6 text-ink/70 leading-relaxed text-sm mb-10">
+            <p>Você pode solicitar a exclusão da sua conta no programa de fidelidade e dos dados pessoais associados. Após a confirmação da sua identidade, processaremos a solicitação em até <strong class="text-ink">15 dias corridos</strong>, ressalvados os dados que devemos manter por obrigação legal (ex.: registros fiscais).</p>
+            <p>Preencha o formulário abaixo ou envie sua solicitação para <a href="mailto:postodonacida@uol.com.br" class="text-ipiblue hover:underline">postodonacida@uol.com.br</a>.</p>
+        </div>
+
+        <form class="bg-gray-50 rounded-2xl p-7 border border-gray-100" x-data="delForm()" @submit.prevent="enviar" x-cloak>
+            <div class="space-y-4">
+                <div>
+                    <label for="nome" class="block text-sm font-medium mb-1">Nome completo</label>
+                    <input id="nome" type="text" x-model="nome" required class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-ipiblue focus:border-ipiblue outline-none">
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium mb-1">E-mail cadastrado</label>
+                    <input id="email" type="email" x-model="email" required class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-ipiblue focus:border-ipiblue outline-none">
+                </div>
+                <div>
+                    <label for="cpf" class="block text-sm font-medium mb-1">CPF cadastrado</label>
+                    <input id="cpf" type="text" x-model="cpf" inputmode="numeric" class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-ipiblue focus:border-ipiblue outline-none">
+                </div>
+                <div>
+                    <label for="obs" class="block text-sm font-medium mb-1">Observações (opcional)</label>
+                    <textarea id="obs" rows="3" x-model="obs" class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-ipiblue focus:border-ipiblue outline-none"></textarea>
+                </div>
+                <label class="flex items-start gap-2 text-xs text-ink/60">
+                    <input type="checkbox" x-model="consent" required class="mt-1">
+                    Confirmo que sou o titular dos dados e solicito a exclusão conforme a LGPD.
+                </label>
+                <button type="submit" :disabled="!consent"
+                    class="w-full px-6 py-3 rounded-full bg-ipiyellow text-ipiblue font-semibold hover:bg-ipiyellowDark transition disabled:opacity-50">
+                    Enviar solicitação
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="border-t border-gray-100 py-8 text-center text-ink/40 text-sm">
+        <p>&copy; 2026 Rede Dona Cida. Todos os direitos reservados.</p>
+        <p class="mt-1">
+            <a href="/privacidade.html" class="hover:text-ipiblue">Privacidade</a> ·
+            <a href="/termos.html" class="hover:text-ipiblue">Termos</a> ·
+            <a href="/exclusao-de-dados.html" class="hover:text-ipiblue">Exclusão de Dados</a>
+        </p>
+    </footer>
+
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script>
+        function delForm() {
+            return {
+                nome: '', email: '', cpf: '', obs: '', consent: false,
+                enviar() {
+                    const assunto = encodeURIComponent('Solicitação de exclusão de dados (LGPD)');
+                    const corpo = encodeURIComponent(
+                        `Nome: ${this.nome}\nE-mail cadastrado: ${this.email}\nCPF: ${this.cpf}\nObservações: ${this.obs}\n\nSolicito a exclusão dos meus dados pessoais conforme a LGPD.`
+                    );
+                    window.location.href = `mailto:postodonacida@uol.com.br?subject=${assunto}&body=${corpo}`;
+                }
+            };
+        }
+    </script>
+</body>
+</html>

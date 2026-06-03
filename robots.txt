@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rededonacida.com.br/sitemap.xml
