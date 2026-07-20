@@ -1,4 +1,4 @@
-# Projeto de Melhorias — Site Rede Dona Cida
+# Projeto de Melhorias - Site Rede Dona Cida
 
 **Site analisado:** https://rededonacida.com.br/
 **Data da análise:** 03/06/2026
@@ -8,7 +8,7 @@
 
 ## 1. Sobre o negócio
 
-A **Rede Dona Cida** é uma rede de postos de combustível fundada em **1986**, com **4 unidades** (2 em Boituva, 1 em Iperó e 1 em Cerquilho — SP), revendedora **Ipiranga**.
+A **Rede Dona Cida** é uma rede de postos de combustível fundada em **1986**, com **4 unidades** (2 em Boituva, 1 em Iperó e 1 em Cerquilho - SP), revendedora **Ipiranga**.
 
 **Serviços / linhas de receita identificadas:**
 - Abastecimento (combustíveis Ipiranga / Ipimax / Ipimax Pro)
@@ -23,18 +23,18 @@ A **Rede Dona Cida** é uma rede de postos de combustível fundada em **1986**, 
 2. Gerar **downloads do app de fidelidade**.
 3. Divulgar **promoções** (ex.: sorteio de cruzeiro).
 4. Captar **leads de anunciantes** para o painel LED.
-5. **SEO local** — ser encontrado por "posto em Boituva/Iperó/Cerquilho".
+5. **SEO local** - ser encontrado por "posto em Boituva/Iperó/Cerquilho".
 
 ---
 
-## 2. Diagnóstico — problemas identificados
+## 2. Diagnóstico - problemas identificados
 
 ### 2.1 SEO (Crítico 🔴)
 | Problema | Impacto |
 |---|---|
 | Sem `<title>` e `meta description` claros | Perda de cliques no Google; títulos genéricos nos resultados |
 | Sem H1 definido na home | Google não entende o tema principal da página |
-| **Sem Schema.org / dados estruturados** (`LocalBusiness`, `GasStation`) | Não aparece com destaque no mapa/rich results — fatal para posto |
+| **Sem Schema.org / dados estruturados** (`LocalBusiness`, `GasStation`) | Não aparece com destaque no mapa/rich results - fatal para posto |
 | Sem (ou frágil) robots.txt e sitemap.xml | Indexação incompleta |
 | Página única / pouco conteúdo textual por unidade | Concorrentes locais rankeiam melhor |
 | Sem Google Business Profile vinculado e padronizado | Maior fonte de tráfego de um posto é o "perto de mim" |
@@ -45,7 +45,7 @@ A **Rede Dona Cida** é uma rede de postos de combustível fundada em **1986**, 
 - Falta de contraste/labels a verificar em botões.
 
 ### 2.3 Conversão / UX (Alto 🟠)
-- **Sem formulários** — todo contato depende de WhatsApp/e-mail. Anunciante do painel LED não tem formulário de captação de lead.
+- **Sem formulários** - todo contato depende de WhatsApp/e-mail. Anunciante do painel LED não tem formulário de captação de lead.
 - CTAs do app pouco destacados; sem prova de valor ("o que ganho ao baixar?").
 - Promoção (cruzeiro) sem regulamento claro nem prazo/contagem visível.
 - Falta seção de **preços/horários** por unidade de forma estruturada.
@@ -62,14 +62,14 @@ A **Rede Dona Cida** é uma rede de postos de combustível fundada em **1986**, 
 
 ### 2.6 Técnico / Segurança (Médio 🟡)
 - Verificar HTTPS, cabeçalhos de segurança, versão do WP e plugins atualizados.
-- Verificar política de privacidade/LGPD (o app coleta dados → exige página de privacidade e exclusão de dados — modelo que já existe no projeto vizinho).
+- Verificar política de privacidade/LGPD (o app coleta dados → exige página de privacidade e exclusão de dados - modelo que já existe no projeto vizinho).
 
 ---
 
 ## 3. Plano de melhorias priorizado
 
-### 🟢 Fase 1 — Quick wins (1–2 semanas, alto impacto / baixo esforço)
-1. **Title + meta description** por página, com cidade e palavra-chave ("Posto Ipiranga em Boituva — Rede Dona Cida").
+### 🟢 Fase 1 - Quick wins (1-2 semanas, alto impacto / baixo esforço)
+1. **Title + meta description** por página, com cidade e palavra-chave ("Posto Ipiranga em Boituva - Rede Dona Cida").
 2. **Adicionar `alt`** em todas as imagens.
 3. **Schema `LocalBusiness`/`GasStation`** para cada uma das 4 unidades (NAP correto + horário + geo).
 4. **robots.txt + sitemap.xml** corretos e enviados ao Google Search Console.
@@ -77,20 +77,20 @@ A **Rede Dona Cida** é uma rede de postos de combustível fundada em **1986**, 
 6. **Otimizar imagens** (converter para WebP, comprimir, `loading="lazy"`).
 7. Corrigir e-mail de contato.
 
-### 🟠 Fase 2 — Conversão e conteúdo (3–5 semanas)
+### 🟠 Fase 2 - Conversão e conteúdo (3-5 semanas)
 8. **Formulário de lead para o painel LED** (com envio por e-mail/WhatsApp + LGPD).
 9. **Página por unidade** com endereço, mapa, horário, telefone próprio, serviços e fotos.
 10. **Seção do app** com benefícios claros, prints e badges oficiais das lojas.
 11. **Promoções** com regulamento, prazo e contagem regressiva.
 12. Bloco de **avaliações/depoimentos** (puxar do Google).
 
-### 🔵 Fase 3 — Performance e estrutura (4–6 semanas)
+### 🔵 Fase 3 - Performance e estrutura (4-6 semanas)
 13. Auditoria **Core Web Vitals** (PageSpeed Insights) e correção de LCP/CLS/INP.
-14. Cache + CDN + minificação (ou migração para stack estática moderna — ver seção 5).
+14. Cache + CDN + minificação (ou migração para stack estática moderna - ver seção 5).
 15. Página de **privacidade/LGPD e exclusão de dados** (o app exige).
 16. **Blog/novidades** para SEO contínuo.
 
-### 🟣 Fase 4 — Crescimento (contínuo)
+### 🟣 Fase 4 - Crescimento (contínuo)
 17. Google Search Console + GA4 + acompanhamento de conversões (downloads, leads).
 18. Campanhas locais (Google Maps, redes sociais integradas ao site).
 19. Integração de preços/promoções atualizáveis facilmente.
@@ -110,10 +110,10 @@ A **Rede Dona Cida** é uma rede de postos de combustível fundada em **1986**, 
 
 ---
 
-## 5. Decisão de arquitetura — manter WordPress ou reconstruir?
+## 5. Decisão de arquitetura - manter WordPress ou reconstruir?
 
-**Opção A — Otimizar o WordPress atual** (mais rápido, menor custo, mantém quem já administra).
-**Opção B — Reconstruir como site estático moderno** (HTML/CSS/JS ou Astro/Next, hospedado na Vercel — mesma stack do projeto `site-omini-fox` vizinho). Ganhos: performance máxima, segurança, controle total de SEO e custo de hospedagem baixo.
+**Opção A - Otimizar o WordPress atual** (mais rápido, menor custo, mantém quem já administra).
+**Opção B - Reconstruir como site estático moderno** (HTML/CSS/JS ou Astro/Next, hospedado na Vercel - mesma stack do projeto `site-omini-fox` vizinho). Ganhos: performance máxima, segurança, controle total de SEO e custo de hospedagem baixo.
 
 > Recomendação: dado que já existe um projeto irmão na Vercel com páginas de privacidade/termos/exclusão de dados, a **Opção B** é viável e entrega o melhor resultado de performance/SEO a longo prazo. Para urgência, começar pela Opção A (Fase 1) e migrar depois.
 
